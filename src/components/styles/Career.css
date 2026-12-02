@@ -54,10 +54,11 @@
   gap: 50px;
 }
 .career-info h3 {
-  font-size: 48px;
+  font-size: 34px;
   margin: 0;
   font-weight: 500;
-  line-height: 45px;
+  line-height: 38px;
+  text-align: right;
 }
 
 .career-info h4 {
@@ -74,6 +75,10 @@
   text-transform: capitalize;
   margin: 10px 0px;
   color: var(--accentColor);
+}
+.career-date-part {
+  display: block;
+  white-space: nowrap;
 }
 .career-timeline {
   position: absolute;
@@ -145,7 +150,8 @@
     font-size: 17px;
   }
   .career-info h3 {
-    font-size: 40px;
+    font-size: 28px;
+    line-height: 32px;
   }
   .career-info-box p {
     font-size: 14px;
@@ -200,7 +206,8 @@
     gap: 0px;
   }
   .career-info h3 {
-    font-size: 33px;
+    font-size: 26px;
+    line-height: 30px;
   }
   .career-info-in,
   .career-info-box p {

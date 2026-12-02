@@ -12,7 +12,7 @@ export function initialFX() {
     delay: 1,
   });
 
-  var landingText = new SplitText(
+  const landingText = new SplitText(
     [".landing-info h3", ".landing-intro h2", ".landing-intro h1"],
     {
       type: "chars,lines",
@@ -33,11 +33,17 @@ export function initialFX() {
     }
   );
 
-  let TextProps = { type: "chars,lines", linesClass: "split-h2" };
+  const TextProps = { type: "chars,lines", linesClass: "split-h2" };
 
-  var landingText2 = new SplitText(".landing-h2-info", TextProps);
+  const topItems = gsap.utils.toArray<HTMLElement>(".landing-h2-top");
+  const bottomItems = gsap.utils.toArray<HTMLElement>(".landing-h2-bottom");
+  const topTexts = topItems.map((el) => el.textContent ?? "");
+  const bottomTexts = bottomItems.map((el) => el.textContent ?? "");
+  const topSplits = topItems.map((el) => new SplitText(el, TextProps));
+  const bottomSplits = bottomItems.map((el) => new SplitText(el, TextProps));
+
   gsap.fromTo(
-    landingText2.chars,
+    bottomSplits[0].chars,
     { opacity: 0, y: 80, filter: "blur(5px)" },
     {
       opacity: 1,
@@ -72,65 +78,47 @@ export function initialFX() {
     }
   );
 
-  var landingText3 = new SplitText(".landing-h2-info-1", TextProps);
-  var landingText4 = new SplitText(".landing-h2-1", TextProps);
-  var landingText5 = new SplitText(".landing-h2-2", TextProps);
-
-  LoopText(landingText2, landingText3);
-  LoopText(landingText4, landingText5);
+  loopTitles(topSplits, topTexts);
+  loopTitles(bottomSplits, bottomTexts);
 }
 
-function LoopText(Text1: SplitText, Text2: SplitText) {
-  var tl = gsap.timeline({ repeat: -1, repeatDelay: 1 });
-  const delay = 4;
-  const delay2 = delay * 2 + 1;
+const HOLD = 4; // seconds each title stays on screen
+const STEP = 7; // seconds from one title change to the next (HOLD + roll time)
+const ROLL = 1.2;
+const OFFSET = 80; // px a character travels while rolling in or out
 
-  tl.fromTo(
-    Text2.chars,
-    { opacity: 0, y: 80 },
-    {
-      opacity: 1,
-      duration: 1.2,
+/**
+ * Rolls through the titles one after another, forever. Every title is its own
+ * absolutely positioned item. The visible one rolls up and out while the next
+ * rolls up from below. If two neighbouring titles read the same, they swap
+ * instantly so the text doesn't needlessly re-animate.
+ */
+function loopTitles(splits: SplitText[], texts: string[]) {
+  const count = splits.length;
+  if (count < 2) return;
+
+  splits.forEach((split, i) => {
+    if (i > 0) gsap.set(split.chars, { y: OFFSET });
+  });
+
+  const tl = gsap.timeline({ repeat: -1 });
+  splits.forEach((current, i) => {
+    const nextIndex = (i + 1) % count;
+    const next = splits[nextIndex];
+    const same = texts[i] === texts[nextIndex];
+    const at = i * STEP + HOLD;
+    const roll = {
+      duration: same ? 0.001 : ROLL,
       ease: "power3.inOut",
-      y: 0,
-      stagger: 0.1,
-      delay: delay,
-    },
-    0
-  )
-    .fromTo(
-      Text1.chars,
-      { y: 80 },
-      {
-        duration: 1.2,
-        ease: "power3.inOut",
-        y: 0,
-        stagger: 0.1,
-        delay: delay2,
-      },
-      1
-    )
-    .fromTo(
-      Text1.chars,
-      { y: 0 },
-      {
-        y: -80,
-        duration: 1.2,
-        ease: "power3.inOut",
-        stagger: 0.1,
-        delay: delay,
-      },
-      0
-    )
-    .to(
-      Text2.chars,
-      {
-        y: -80,
-        duration: 1.2,
-        ease: "power3.inOut",
-        stagger: 0.1,
-        delay: delay2,
-      },
-      1
+      stagger: same ? 0 : 0.1,
+      immediateRender: false,
+    };
+
+    tl.fromTo(current.chars, { y: 0 }, { y: -OFFSET, ...roll }, at).fromTo(
+      next.chars,
+      { y: OFFSET },
+      { y: 0, ...roll },
+      at
     );
+  });
 }

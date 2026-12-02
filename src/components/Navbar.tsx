@@ -24,14 +24,14 @@ const Navbar = () => {
     smoother.scrollTop(0);
     smoother.paused(true);
 
-    let links = document.querySelectorAll(".header ul a");
+    const links = document.querySelectorAll(".header ul a");
     links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
+      const element = elem as HTMLAnchorElement;
       element.addEventListener("click", (e) => {
         if (window.innerWidth > 1024) {
           e.preventDefault();
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
+          const elem = e.currentTarget as HTMLAnchorElement;
+          const section = elem.getAttribute("data-href");
           smoother.scrollTo(section, true, "top top");
         }
       });
@@ -39,6 +39,12 @@ const Navbar = () => {
     window.addEventListener("resize", () => {
       ScrollSmoother.refresh(true);
     });
+
+    // Text and images change section heights once they finish loading. Re-measure
+    // every scroll trigger then, or pins and nav jumps land in the wrong place.
+    const refreshTriggers = () => ScrollTrigger.refresh();
+    document.fonts.ready.then(refreshTriggers);
+    window.addEventListener("load", refreshTriggers);
   }, []);
   return (
     <>

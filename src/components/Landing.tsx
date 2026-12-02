@@ -18,12 +18,18 @@ const Landing = ({ children }: PropsWithChildren) => {
           <div className="landing-info">
             <h3>{profile.landingLead}</h3>
             <h2 className="landing-info-h2">
-              <div className="landing-h2-1">{profile.landingTitles[0]}</div>
-              <div className="landing-h2-2">{profile.landingTitles[1]}</div>
+              {profile.landingTitles.map(([top], i) => (
+                <div className="landing-h2-item landing-h2-top" key={i}>
+                  {top}
+                </div>
+              ))}
             </h2>
             <h2>
-              <div className="landing-h2-info">{profile.landingTitles[1]}</div>
-              <div className="landing-h2-info-1">{profile.landingTitles[0]}</div>
+              {profile.landingTitles.map(([, bottom], i) => (
+                <div className="landing-h2-item landing-h2-bottom" key={i}>
+                  {bottom}
+                </div>
+              ))}
             </h2>
           </div>
         </div>

@@ -14,13 +14,19 @@ const Career = () => {
             <div className="career-dot"></div>
           </div>
           {careerItems.map((item) => (
-            <div className="career-info-box" key={`${item.role}-${item.year}`}>
+            <div className="career-info-box" key={`${item.role}-${item.company}-${item.year}`}>
               <div className="career-info-in">
                 <div className="career-role">
                   <h4>{item.role}</h4>
                   <h5>{item.company}</h5>
                 </div>
-                <h3>{item.year}</h3>
+                <h3>
+                  {item.year.split(" — ").map((part, i, parts) => (
+                    <span className="career-date-part" key={part}>
+                      {i < parts.length - 1 ? `${part} —` : part}{" "}
+                    </span>
+                  ))}
+                </h3>
               </div>
               <p>{item.description}</p>
             </div>

@@ -16,11 +16,14 @@ const Contact = () => {
               </a>
             </p>
             <h4>Phone</h4>
-            <p>
-              <a href={`tel:${profile.phoneHref}`} data-cursor="disable">
-                {profile.phoneDisplay}
-              </a>
-            </p>
+            {profile.phones.map((phone) => (
+              <p key={phone.href}>
+                <a href={`tel:${phone.href}`} data-cursor="disable">
+                  {phone.display}
+                </a>{" "}
+                <span className="contact-phone-label">{phone.label}</span>
+              </p>
+            ))}
             <h4>Location</h4>
             <p>{profile.location}</p>
           </div>
@@ -45,13 +48,22 @@ const Contact = () => {
               Linkedin <MdArrowOutward />
             </a>
             <a
-              href={profile.geeksForGeeks}
+              href={profile.leetcode}
               target="_blank"
               rel="noreferrer"
               data-cursor="disable"
               className="contact-social"
             >
-              GeeksforGeeks <MdArrowOutward />
+              LeetCode <MdArrowOutward />
+            </a>
+            <a
+              href={profile.snaptap}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="disable"
+              className="contact-social"
+            >
+              SnapTap.ae <MdArrowOutward />
             </a>
             <a
               href={profile.resumeHref}
